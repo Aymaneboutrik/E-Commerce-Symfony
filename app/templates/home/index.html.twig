@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil - TOP Produits{% endblock %}
+
+{% block body %}
+    <div class="row mt-4">
+        <div class="col-12 text-center mb-4">
+            <h1>Bienvenue sur notre Boutique Pédagogique</h1>
+            <p class="lead">Découvrez nos meilleurs produits (TOP)</p>
+        </div>
+    </div>
+
+    <div class="row">
+        {% for product in products %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <img src="{{ product.image }}" class="card-img-top" alt="{{ product.nom }}">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ product.nom }}</h5>
+                        <p class="card-text text-muted">{{ product.category.nom }}</p>
+                        <h4 class="text-primary">{{ product.prix|number_format(2, ',', ' ') }} €</h4>
+                    </div>
+                    <div class="card-footer bg-white border-top-0">
+                        <a href="{{ path('app_product_show', {'id': product.id}) }}" class="btn btn-outline-primary w-100 mb-2">Voir le détail</a>
+                        <a href="{{ path('app_cart_add', {'id': product.id}) }}" class="btn btn-success w-100">Ajouter au panier</a>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="col-12 text-center">
+                <p>Aucun produit disponible pour le moment.</p>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}

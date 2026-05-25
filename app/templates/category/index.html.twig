@@ -1,0 +1,24 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Toutes les catégories{% endblock %}
+
+{% block body %}
+    <h1 class="my-4">Nos Catégories</h1>
+
+    <div class="row">
+        {% for category in categories %}
+            <div class="col-md-3 mb-4">
+                <div class="card shadow-sm text-center">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ category.nom }}</h5>
+                        <a href="{{ path('app_category_show', {'slug': category.slug}) }}" class="btn btn-primary mt-2">Voir les produits</a>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="col-12">
+                <p>Aucune catégorie disponible.</p>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}

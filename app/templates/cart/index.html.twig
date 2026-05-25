@@ -1,0 +1,65 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Votre Panier{% endblock %}
+
+{% block body %}
+    <h1 class="my-4">Votre Panier</h1>
+
+    {% if cart|length > 0 %}
+        <div class="table-responsive">
+            <table class="table table-striped align-middle">
+                <thead>
+                    <tr>
+                        <th>Produit</th>
+                        <th>Prix Unitaire</th>
+                        <th>Quantité</th>
+                        <th>Total</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in cart %}
+                        <tr>
+                            <td>
+                                <a href="{{ path('app_product_show', {'id': item.product.id}) }}" class="text-decoration-none">
+                                    <img src="{{ item.product.image }}" width="50" height="50" class="rounded me-2" style="object-fit: cover;">
+                                    {{ item.product.nom }}
+                                </a>
+                            </td>
+                            <td>{{ item.product.prix|number_format(2, ',', ' ') }} €</td>
+                            <td>
+                                <a href="{{ path('app_cart_decrease', {'id': item.product.id}) }}" class="btn btn-sm btn-outline-secondary">-</a>
+                                <span class="mx-2">{{ item.quantity }}</span>
+                                <a href="{{ path('app_cart_add', {'id': item.product.id}) }}" class="btn btn-sm btn-outline-secondary">+</a>
+                            </td>
+                            <td>{{ (item.product.prix * item.quantity)|number_format(2, ',', ' ') }} €</td>
+                            <td>
+                                <a href="{{ path('app_cart_remove', {'id': item.product.id}) }}" class="btn btn-sm btn-danger">Supprimer</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <th colspan="3" class="text-end">Total Général :</th>
+                        <th colspan="2" class="text-primary fs-5">{{ total|number_format(2, ',', ' ') }} €</th>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+
+        <div class="d-flex justify-content-between mt-4">
+            <a href="{{ path('app_cart_empty') }}" class="btn btn-outline-danger">Vider le panier</a>
+            
+            {% if app.user %}
+                <a href="{{ path('app_checkout') }}" class="btn btn-success btn-lg">Valider la commande</a>
+            {% else %}
+                <a href="{{ path('app_login') }}" class="btn btn-primary btn-lg">Se connecter pour valider</a>
+            {% endif %}
+        </div>
+    {% else %}
+        <div class="alert alert-info mt-3">
+            Votre panier est vide. <a href="{{ path('app_home') }}" class="alert-link">Retour à l'accueil</a>.
+        </div>
+    {% endif %}
+{% endblock %}

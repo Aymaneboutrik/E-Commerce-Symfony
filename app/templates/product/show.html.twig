@@ -1,0 +1,24 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ product.nom }}{% endblock %}
+
+{% block body %}
+    <div class="row my-5">
+        <div class="col-md-5">
+            <img src="{{ product.image }}" class="img-fluid rounded shadow" alt="{{ product.nom }}">
+        </div>
+        <div class="col-md-7">
+            <h1>{{ product.nom }}</h1>
+            <h4 class="text-muted"><a href="{{ path('app_category_show', {'slug': product.category.slug}) }}" class="text-decoration-none text-muted">{{ product.category.nom }}</a></h4>
+            
+            <h2 class="text-primary my-4">{{ product.prix|number_format(2, ',', ' ') }} €</h2>
+            
+            <p class="lead">{{ product.description }}</p>
+            
+            <hr class="my-4">
+            
+            <a href="{{ path('app_cart_add', {'id': product.id}) }}" class="btn btn-success btn-lg">Ajouter au panier</a>
+            <a href="{{ path('app_home') }}" class="btn btn-outline-secondary btn-lg ms-2">Retour à l'accueil</a>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,28 @@
+###> global/exclusions ###
+# App vendor and cache
+app/vendor/
+app/var/
+app/public/bundles/
+
+# Env files
+.env.local
+.env.local.php
+.env.*.local
+config/secrets/prod/prod.decrypt.private.php
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-error.log
+yarn.lock
+
+# System files
+.DS_Store
+Thumbs.db
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+###< global/exclusions ###

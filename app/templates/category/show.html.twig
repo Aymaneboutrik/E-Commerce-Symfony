@@ -1,0 +1,32 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Catégorie : {{ category.nom }}{% endblock %}
+
+{% block body %}
+    <div class="mb-4 d-flex justify-content-between align-items-center">
+        <h1>Catégorie : {{ category.nom }}</h1>
+        <a href="{{ path('app_categories') }}" class="btn btn-secondary">Retour aux catégories</a>
+    </div>
+
+    <div class="row">
+        {% for product in products %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <img src="{{ product.image }}" class="card-img-top" alt="{{ product.nom }}">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ product.nom }}</h5>
+                        <h4 class="text-primary">{{ product.prix|number_format(2, ',', ' ') }} €</h4>
+                    </div>
+                    <div class="card-footer bg-white border-top-0">
+                        <a href="{{ path('app_product_show', {'id': product.id}) }}" class="btn btn-outline-primary w-100 mb-2">Voir le détail</a>
+                        <a href="{{ path('app_cart_add', {'id': product.id}) }}" class="btn btn-success w-100">Ajouter au panier</a>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="col-12">
+                <div class="alert alert-info">Aucun produit dans cette catégorie pour le moment.</div>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}

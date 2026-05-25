@@ -1,0 +1,58 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon Profil{% endblock %}
+
+{% block body %}
+    <h1 class="my-4">Mon Espace Personnel</h1>
+
+    <div class="card mb-5 shadow-sm">
+        <div class="card-body">
+            <h4 class="card-title">Informations</h4>
+            <p><strong>Nom :</strong> {{ app.user.nom }}</p>
+            <p><strong>Prénom :</strong> {{ app.user.prenom }}</p>
+            <p><strong>Email :</strong> {{ app.user.email }}</p>
+        </div>
+    </div>
+
+    <h2 class="mb-4">Mes Commandes</h2>
+    
+    {% if orders|length > 0 %}
+        <div class="accordion" id="ordersAccordion">
+            {% for order in orders %}
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#order{{ order.id }}">
+                            Commande #{{ order.id }} du {{ order.createdAt|date('d/m/Y H:i') }} - Total: {{ order.total|number_format(2, ',', ' ') }} € - Statut: <span class="badge bg-success ms-2">{{ order.status }}</span>
+                        </button>
+                    </h2>
+                    <div id="order{{ order.id }}" class="accordion-collapse collapse" data-bs-parent="#ordersAccordion">
+                        <div class="accordion-body">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Produit</th>
+                                        <th>Prix Unitaire</th>
+                                        <th>Quantité</th>
+                                        <th>Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for item in order.orderItems %}
+                                        <tr>
+                                            <td>{{ item.product.nom }}</td>
+                                            <td>{{ item.prix|number_format(2, ',', ' ') }} €</td>
+                                            <td>{{ item.quantity }}</td>
+                                            <td>{{ (item.prix * item.quantity)|number_format(2, ',', ' ') }} €</td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-info">Vous n'avez passé aucune commande pour le moment.</div>
+    {% endif %}
+{% endblock %}
